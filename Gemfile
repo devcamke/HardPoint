@@ -2,7 +2,7 @@ source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.3", ">= 8.1.3.1"
-gem "json", "~> 3.1"
+gem "json", "~> 3.3"
 
 # The short list of non-Rails gems, each covering something Rails has no built-in for (docs/PLAN.md §1):
 # TOTP codes for two-factor sign-in, and QR codes to enrol authenticator apps.
@@ -10,10 +10,10 @@ gem "rotp", "~> 6.3"
 gem "rqrcode", "~> 3.2"
 
 # Uploads on S3-compatible object storage once there's more than one web server [docs/RUNBOOK.md]
-gem "aws-sdk-s3", "~> 1.242", require: false
+gem "aws-sdk-s3", "~> 1.247", require: false
 # Email through AWS SES's API, and the SNS topic that brings bounces and complaints back (app/models/ses.rb).
-gem "aws-sdk-sesv2", "~> 1.122"
-gem "aws-sdk-sns", "~> 1.131"
+gem "aws-sdk-sesv2", "~> 1.127"
+gem "aws-sdk-sns", "~> 1.134"
 # Barcode images for shelf labels.
 gem "barby", "~> 0.7"
 # Product spreadsheets. CSV is Ruby's own library but ships as a separate gem since Ruby 3.4.
@@ -22,11 +22,11 @@ gem "csv"
 gem "prawn", "~> 2.5"
 
 # A shop's full data export is a ZIP of CSVs and files; Ruby has no ZIP writer of its own.
-gem "rubyzip", "~> 3.2", require: "zip"
+gem "rubyzip", "~> 3.7", require: "zip"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use postgresql as the database for Active Record
-gem "pg", "~> 1.1"
+gem "pg", "~> 1.7"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
@@ -61,7 +61,7 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 2.2"
+gem "image_processing", "~> 2.3"
 # image_processing 2 no longer brings a processor along; Active Storage uses libvips here (see the Dockerfile).
 gem "ruby-vips", "~> 2.2", require: false # loaded by Active Storage's analyser when a photo arrives, not at boot
 
